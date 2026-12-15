@@ -17,6 +17,14 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Transceptor Technology">
 
+    <link rel="icon" href="/transceptor-brand/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/transceptor-brand/favicon-48x48.png">
+    <link rel="apple-touch-icon" href="/transceptor-brand/apple-touch-icon.png">
+    <meta property="og:image" content="https://transceptortech.com/transceptor-brand/og-image.png">
+    <meta property="og:image:alt" content="Transceptor Technology">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://transceptortech.com/transceptor-brand/og-image.png">
+
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0c0d16">
 
@@ -47,9 +55,31 @@
         }
 
         .brand {
-            font-size: 25px;
-            font-weight: 800;
-            color: #b7a1ff;
+            display: inline-flex;
+            align-items: center;
+            width: 320px;
+            max-width: 100%;
+            flex-shrink: 0;
+        }
+
+        .brand img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                justify-content: center;
+            }
+            .brand {
+                width: 280px;
+            }
+            header nav {
+                justify-content: center;
+                width: 100%;
+                gap: 14px;
+            }
         }
 
         nav {
@@ -155,8 +185,8 @@
 <body>
 
 <header>
-    <a class="brand" href="#">
-        ◈ Transceptor Technology
+    <a class="brand" href="/">
+        <img src="/transceptor-brand/logo-horizontal.svg" alt="Transceptor Technology">
     </a>
 
     <nav>
