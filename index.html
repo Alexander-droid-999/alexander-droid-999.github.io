@@ -29,164 +29,47 @@
     <meta name="theme-color" content="#0c0d16">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #0c0d16;
-            color: #eef0ff;
-            font: 16px/1.65 system-ui, sans-serif;
-        }
-
-        main, header, footer {
-            max-width: 1100px;
-            margin: auto;
-            padding: 24px;
-        }
-
-        header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            width: 320px;
-            max-width: 100%;
-            flex-shrink: 0;
-        }
-
-        .brand img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        @media (max-width: 700px) {
-            header {
-                justify-content: center;
-            }
-            .brand {
-                width: 280px;
-            }
-            header nav {
-                justify-content: center;
-                width: 100%;
-                gap: 14px;
-            }
-        }
-
-        nav {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        a {
-            color: #b7a1ff;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        button {
-            cursor: pointer;
-        }
-
-        select {
-            background: #202035;
-            color: white;
-            padding: 8px;
-            border: 1px solid #555;
-            border-radius: 8px;
-        }
-
-        .hero {
-            padding: 80px 0 60px;
-            background: radial-gradient(
-                ellipse at 75% 40%,
-                #302052,
-                transparent 65%
-            );
-        }
-
-        h1 {
-            font-size: clamp(48px, 9vw, 90px);
-            line-height: 1;
-            margin: 20px 0;
-        }
-
-        h2 {
-            font-size: 30px;
-        }
-
-        p {
-            color: #b9bdd2;
-            max-width: 720px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #7654df;
-            color: white;
-            padding: 13px 22px;
-            border-radius: 10px;
-            font-weight: 700;
-            margin: 8px 8px 8px 0;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(230px, 1fr)
-            );
-            gap: 16px;
-        }
-
-        .card {
-            background: #151624;
-            border: 1px solid #303149;
-            border-radius: 18px;
-            padding: 24px;
-        }
-
-        section {
-            margin-bottom: 48px;
-        }
-
-        .tag {
-            color: #c5b2ff;
-            font-size: 13px;
-            letter-spacing: 2px;
-        }
-
-        footer {
-            border-top: 1px solid #303149;
-            color: #a0a4bb;
-        }
-
-        a:focus-visible,
-        select:focus-visible {
-            outline: 3px solid #b7a1ff;
-            outline-offset: 4px;
-        }
-    </style>
-</head>
-
-<body>
-
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-padding:24px}
+body{margin:0;background:#090912;color:#f7f6ff;font:16px/1.55 system-ui,sans-serif}
+header,section,footer{width:min(1120px,90%);margin:auto}
+header,nav,.actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header{justify-content:space-between;padding:20px 0}
+.brand img{display:block;width:234px}
+select,button{font:inherit;font-size:14px;border:1px solid #49425e;background:#191827;border-radius:10px;padding:10px;cursor:pointer}
+a{color:#c3afff;text-decoration:none}a:hover{text-decoration:underline}
+nav a{color:#e0dceb;font-size:15px}
+section,footer{border-top:1px solid #292638;padding:52px 0}
+.hero{position:relative;isolation:isolate;padding:84px 0;background:radial-gradient(ellipse 45% 65% at 75% 50%,#372064,transparent)}
+.art{position:absolute;width:50%;top:50%;right:0;transform:translateY(-50%);z-index:-1}
+.tag,small{color:#b9a2ff;font-weight:600;font-size:14px}
+.tag:before{content:"";display:inline-block;background:#67e5be;width:8px;height:8px;border-radius:50%;margin-right:10px}
+h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.04em}
+h1{font-size:clamp(48px,6.6vw,86px);margin:18px 0}
+h1 span{color:#b399ff}
+h2{font-size:clamp(30px,3vw,42px);margin-bottom:26px}
+h3{font-size:24px}
+p,footer{color:#bcb9cf}
+.hero p{font-size:20px;width:min(460px,48%);margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(120deg,#7843de,#6333ca);border:1px solid #996bff;color:white;padding:13px 21px;border-radius:12px;font-weight:600}
+.btn:hover,button:hover{filter:brightness(1.22);text-decoration:none}
+small{display:block;margin-top:14px;color:#ada8c3;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(140deg,#191827,#11111d);border:1px solid #302d44;padding:26px;border-radius:20px}
+.card:first-child{border-color:#67499c}
+.card svg{display:block;margin-bottom:24px;color:#c1a7ff}
+#apps .grid{grid-template-columns:2fr 1fr}
+#security p{max-width:800px}
+code{overflow-wrap:anywhere;user-select:all;color:#ddd3ff}
+.hash{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;background:#191829;padding:18px;margin:20px 0;border-radius:12px}
+.skip{position:absolute;top:-100px}.skip:focus{top:0;background:black;z-index:5}
+@media(max-width:920px){nav{order:3;width:100%;justify-content:center}header{gap:14px}.card{padding:18px}.actions{gap:14px}}
+@media(max-width:760px){.grid,#apps .grid{grid-template-columns:1fr}.hero{padding:34px 0 0;background:radial-gradient(ellipse 60% 30% at 50% 75%,#372064,transparent)}.hero p{width:auto;font-size:18px;margin-bottom:22px}.art{position:static;transform:none;display:block;width:min(350px,100%);margin:auto}.brand img{width:48vw}nav{gap:12px}nav a,.actions a{font-size:14px}section{padding:34px 0}.btn{padding:12px 14px}select{max-width:35vw}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn,.card{transition:.22s}.card:hover{transform:translateY(-3px)}.bubble{animation:float 6s ease-in-out infinite alternate;animation-iteration-count:1}@keyframes float{from{transform:translateY(10px)}}}
+</style></head><body><a class="skip" href="#main" data-k="skip">К содержанию</a>
 <header>
-    <a class="brand" href="/">
-        <img src="/transceptor-brand/logo-horizontal.svg" alt="Transceptor Technology">
+    <a class="brand" href="#main">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjxzdmcKICAgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0tYm9keSwgdWktc2Fucy1zZXJpZiwgLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpLCAmcXVvdDtTZWdvZSBVSSZxdW90OywgSGVsdmV0aWNhLCAmcXVvdDtBcHBsZSBDb2xvciBFbW9qaSZxdW90OywgQXJpYWwsIHNhbnMtc2VyaWYsICZxdW90O1NlZ29lIFVJIEVtb2ppJnF1b3Q7LCAmcXVvdDtTZWdvZSBVSSBTeW1ib2wmcXVvdDsiCiAgIGZvbnQtd2VpZ2h0PSI0MDAiCiAgIGRhdGEtZC1jb21wb25lbnQ9InN2ZyIKICAgZmlsbD0iY3VycmVudENvbG9yIgogICBzdHlsZT0iY29sb3I6cmdiKDEzLCAxMywgMTMpIgogICB2aWV3Qm94PSIwIDAgNTUwIDEwMCIKICAgd2lkdGg9IjU1MCIKICAgaGVpZ2h0PSIxMDAiCiAgIHZlcnNpb249IjEuMSIKICAgaWQ9InN2ZzQiCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgeG1sbnM6c3ZnPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnMKICAgICBpZD0iZGVmczQiIC8+CiAgPGcKICAgICB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMiAxNSkiCiAgICAgaWQ9ImczIj4KICAgIDxyZWN0CiAgICAgICB4PSIwIgogICAgICAgeT0iMCIKICAgICAgIHdpZHRoPSI3MCIKICAgICAgIGhlaWdodD0iMjEiCiAgICAgICBmaWxsPSIjOWRhNWFlIgogICAgICAgc3Ryb2tlPSIjODczM2Q2IgogICAgICAgc3Ryb2tlLXdpZHRoPSIyIgogICAgICAgaWQ9InJlY3QxIiAvPgogICAgPHJlY3QKICAgICAgIHg9IjAiCiAgICAgICB5PSIyOSIKICAgICAgIHdpZHRoPSIzMiIKICAgICAgIGhlaWdodD0iNDEiCiAgICAgICBmaWxsPSIjOTAyNWRiIgogICAgICAgc3Ryb2tlPSIjYTE0Y2U0IgogICAgICAgc3Ryb2tlLXdpZHRoPSIyIgogICAgICAgaWQ9InJlY3QyIiAvPgogICAgPHJlY3QKICAgICAgIHg9IjQwIgogICAgICAgeT0iMjkiCiAgICAgICB3aWR0aD0iMzAiCiAgICAgICBoZWlnaHQ9IjQxIgogICAgICAgZmlsbD0iIzlkYTVhZSIKICAgICAgIHN0cm9rZT0iIzg3MzNkNiIKICAgICAgIHN0cm9rZS13aWR0aD0iMiIKICAgICAgIGlkPSJyZWN0MyIgLz4KICA8L2c+CiAgPHBhdGgKICAgICBkPSJNIDEyNS44NzcxMSwyNi42NjM1NzUgViA0OCBoIC03Ljk2NzMzIFYgMjYuNjYzNTc1IGggLTEyLjI4ODYgdiAtNC4xMTkxNCBoIDMyLjU3MTU0IHYgNC4xMTkxNCB6IE0gMTY4LjYzMDY0LDQ4IDE1OS43OTkwNSwzOC4zMzQ0NzMgaCAtOS4zNDQ3NCBWIDQ4IGggLTcuOTY3MzMgViAyMi41NDQ0MzUgaCAxOS4wMTM1NyBxIDYuODA1OTksMCAxMC41MDYwNywxLjk2OTIzOCAzLjcwMDA5LDEuOTUxMTcyIDMuNzAwMDksNS42MTg2NTIgMCwyLjY3MzgyOCAtMi4yNjg2Nyw0LjYyNSAtMi4yNjg2NiwxLjkzMzEwNSAtNi4xMzA3OSwyLjU0NzM2MyBMIDE3Ny41OTcyNiw0OCBaIG0gLTAuOTQ1MjgsLTE3LjY1MDg3OCBxIDAsLTMuNjY3NDgxIC03LjAyMjA2LC0zLjY2NzQ4MSBoIC0xMC4yMDg5OSB2IDcuNTE1NjI1IGggMTAuNDI1MDYgcSAzLjM0ODk4LDAgNS4wNzc0OCwtMS4wMTE3MTkgMS43Mjg1MSwtMS4wMTE3MTggMS43Mjg1MSwtMi44MzY0MjUgeiBNIDIwOS4zMzE1Niw0OCAyMDUuOTU1NTcsNDEuNDk2MDk0IEggMTkxLjQ1MjMyIEwgMTg4LjA3NjMzLDQ4IEggMTgwLjEwOSBsIDEzLjg4MjA3LC0yNS40NTU1NjUgaCA5LjM5ODc1IEwgMjE3LjIxNzg3LDQ4IFogbSAtNS4xNTg1MSwtMTAuNTE0NjQ4IC0zLjc1NDEsLTcuMzE2ODk0IC0xLjcyODUxLC0zLjcwMzYxMyBxIC0wLjQzMjEyLDEuMDQ3ODUxIC0wLjgxMDIzLDEuODc4OTA2IC0wLjM3ODEyLDAuODMxMDU0IC00LjY0NTM2LDkuMTQxNjAxIHogTSAyNDUuNTQ5MTYsNDggMjI4Ljk2NjMxLDI4LjM5Nzk1IHEgMC40ODYxNCwyLjg1NDQ5MiAwLjQ4NjE0LDQuNTg4ODY3IFYgNDggaCAtNy4wNzYwNyBWIDIyLjU0NDQzNSBoIDkuMTAxNjYgbCAxNi44MjU5MywxOS43NjQ2NDcgcSAtMC40ODYxNCwtMi43MjgwMjcgLTAuNDg2MTQsLTQuOTY4MjYxIFYgMjIuNTQ0NDM1IGggNy4wNzYwNyBWIDQ4IFogbSA0Ny44MDQsLTcuMzM0OTYxIHEgMCwzLjczOTc0NiAtNC4xNTkyMiw1LjcyNzA1MSAtNC4xMzIyMSwxLjk2OTIzOCAtMTIuMTUzNTYsMS45NjkyMzggLTcuMzE5MTQsMCAtMTEuNDc4MzYsLTEuNzM0Mzc1IC00LjE1OTIyLC0xLjczNDM3NSAtNS4zNDc1NywtNS4yNTczMjQgbCA3LjY5NzI2LC0wLjg0OTEyMSBxIDAuNzgzMjMsMi4wMjM0MzggMy4wNTE4OSwyLjk0NDgyNCAyLjI2ODY3LDAuOTAzMzIgNi4yOTI4NCwwLjkwMzMyIDguMzQ1NDUsMCA4LjM0NTQ1LC0zLjM5NjQ4NCAwLC0xLjA4Mzk4NCAtMC45NzIyOSwtMS43ODg1NzQgLTAuOTQ1MjcsLTAuNzA0NTkgLTIuNzAwNzksLTEuMTc0MzE2IC0xLjcyODUsLTAuNDY5NzI3IC02LjY3MDk1LC0xLjEzODE4NCAtNC4yNjcyNSwtMC42Njg0NTcgLTUuOTQxNzQsLTEuMDY1OTE4IC0xLjY3NDQ5LC0wLjQxNTUyNyAtMy4wMjQ4OSwtMC45NTc1MTkgLTEuMzUwMzksLTAuNTYwMDU5IC0yLjI5NTY3LC0xLjMzNjkxNCAtMC45NDUyOCwtMC43NzY4NTYgLTEuNDg1NDMsLTEuODI0NzA3IC0wLjUxMzE1LC0xLjA0Nzg1MiAtMC41MTMxNSwtMi40MDI4MzIgMCwtMy40NTA2ODQgMy44NjIxMywtNS4yNzUzOTEgMy44ODkxNCwtMS44NDI3NzMgMTEuMjg5MywtMS44NDI3NzMgNy4wNzYwOCwwIDEwLjYxNDExLDEuNDgxNDQ1IDMuNTY1MDUsMS40ODE0NDYgNC41OTEzNSw0Ljg5NTk5NiBsIC03LjcyNDI3LDAuNzA0NTkgcSAtMC41OTQxNywtMS42NDQwNDMgLTIuNDMwNzEsLTIuNDc1MDk4IC0xLjgwOTUzLC0wLjgzMTA1NCAtNS4yMTI1MiwtMC44MzEwNTQgLTcuMjM4MTIsMCAtNy4yMzgxMiwzLjAzNTE1NiAwLDAuOTkzNjUyIDAuNzU2MjIsMS42MjU5NzYgMC43ODMyMywwLjYzMjMyNSAyLjI5NTY3LDEuMDgzOTg1IDEuNTEyNDQsMC40NTE2NiA2LjEzMDc5LDEuMTAyMDUxIDUuNDgyNjEsMC43NzY4NTUgNy44MzIzLDEuNDQ1MzEyIDIuMzc2NjksMC42NTAzOTEgMy43NTQxLDEuNTM1NjQ0IDEuMzc3NCwwLjg2NzE4OCAyLjEwNjYxLDIuMDk1NzAzIDAuNzI5MjIsMS4yMTA0NSAwLjcyOTIyLDIuODAwMjkzIHogbSAyMy42MzE5MiwzLjUwNDg4MyBxIDcuMjExMTEsMCAxMC4wMTk5NCwtNC44NDE3OTcgbCA2Ljk0MTAzLDEuNzUyNDQyIHEgLTIuMjQxNjYsMy42ODU1NDYgLTYuNTg5OTMsNS40OTIxODcgLTQuMzIxMjcsMS43ODg1NzQgLTEwLjM3MTA0LDEuNzg4NTc0IC05LjE4MjY5LDAgLTE0LjIwNjE2LC0zLjQ2ODc1IC00Ljk5NjQ2LC0zLjQ4NjgxNiAtNC45OTY0NiwtOS43Mzc3OTIgMCwtNi4yNjkwNDMgNC44MzQ0MSwtOS42MjkzOTUgNC44MzQ0MiwtMy4zNjAzNTEgMTQuMDE3MTEsLTMuMzYwMzUxIDYuNjk3OTYsMCAxMC45MTExOSwxLjgwNjY0MSA0LjIxMzI0LDEuNzg4NTc0IDUuOTE0NzQsNS4yNzUzOSBsIC03LjAyMjA2LDEuMjgyNzE1IHEgLTAuODkxMjYsLTEuOTE1MDM5IC0zLjUxMTAzLC0zLjAzNTE1NiAtMi41OTI3NiwtMS4xMzgxODQgLTYuMTMwNzksLTEuMTM4MTg0IC01LjQwMTU5LDAgLTguMjEwNDEsMi4yNDAyMzQgLTIuNzgxODEsMi4yNDAyMzUgLTIuNzgxODEsNi41NTgxMDYgMCw0LjM5MDEzNiAyLjg2Mjg0LDYuNzAyNjM2IDIuODg5ODQsMi4zMTI1IDguMzE4NDMsMi4zMTI1IHogTSAzMzkuMTU4NTgsNDggViAyMi41NDQ0MzUgaCAyOS45MjQ3NiB2IDQuMTE5MTQgaCAtMjEuOTU3NDMgdiA2LjM5NTUwOCBoIDIwLjMwOTk1IHYgNC4xMTkxNCBoIC0yMC4zMDk5NSB2IDYuNzAyNjM3IGggMjMuMDY0NzYgViA0OCBaIG0gNjguMTk0OTYsLTE3LjM5Nzk0OSBxIDAsMi40NTcwMzIgLTEuNjc0NDksNC4zOTAxMzcgLTEuNjc0NDksMS45MzMxMDUgLTQuODA3NDEsMi45OTkwMjMgLTMuMTA1OTEsMS4wNDc4NTIgLTcuNDAwMTcsMS4wNDc4NTIgSCAzODQuMDE4NyBWIDQ4IGggLTcuOTY3MzMgViAyMi41NDQ0MzUgaCAxNy4wOTYwMSBxIDYuODMzLDAgMTAuNTA2MDcsMi4xMTM3NjkgMy43MDAwOSwyLjA5NTcwMyAzLjcwMDA5LDUuOTQzODQ3IHogbSAtOC4wMjEzNSwwLjA5MDMzIHEgMCwtNC4wMTA3NDIgLTcuMDc2MDcsLTQuMDEwNzQyIGggLTguMjM3NDIgdiA4LjI1NjM0OCBoIDguNDUzNDggcSAzLjI5NDk3LDAgNS4wNzc0OSwtMS4wODM5ODUgMS43ODI1MiwtMS4xMDIwNSAxLjc4MjUyLC0zLjE2MTYyMSB6IG0gMzAuNzg5MDMsLTQuMDI4ODA4IFYgNDggaCAtNy45NjczMyBWIDI2LjY2MzU3NSBoIC0xMi4yODg2IHYgLTQuMTE5MTQgaCAzMi41NzE1NCB2IDQuMTE5MTQgeiBtIDUyLjYxMTQxLDguNDkxMjExIHEgMCwzLjk3NDYwOSAtMi4zNDk2OSw2Ljk5MTY5OSAtMi4zNDk2OSwzLjAxNzA4OSAtNi43MjQ5Nyw0LjYyNDk5OSAtNC4zNzUyOCwxLjU4OTg0NCAtMTAuMjA4OTksMS41ODk4NDQgLTguOTY2NjMsMCAtMTQuMDcxMTIsLTMuNTIyOTQ5IC01LjA3NzQ5LC0zLjU0MTAxNSAtNS4wNzc0OSwtOS42ODM1OTMgMCwtNi4xMjQ1MTIgNS4wNzc0OSwtOS41NTcxMjkgNS4wNzc0OSwtMy40MzI2MTcgMTQuMTI1MTQsLTMuNDMyNjE3IDkuMDQ3NjUsMCAxNC4xMjUxMywzLjQ2ODc1IDUuMTA0NSwzLjQ2ODc1IDUuMTA0NSw5LjUyMDk5NiB6IG0gLTguMTI5MzgsMCBxIDAsLTQuMTE5MTQxIC0yLjkxNjg2LC02LjQ0OTcwNyAtMi45MTY4NSwtMi4zNDg2MzMgLTguMTgzMzksLTIuMzQ4NjMzIC01LjM0NzU3LDAgLTguMjY0NDIsMi4zMzA1NjYgLTIuOTE2ODYsMi4zMTI1IC0yLjkxNjg2LDYuNDY3Nzc0IDAsNC4xOTE0MDYgMi45NzA4Nyw2LjYxMjMwNCAyLjk5Nzg4LDIuNDAyODMyIDguMTU2MzksMi40MDI4MzIgNS4zNDc1NywwIDguMjM3NDEsLTIuMzQ4NjMzIDIuOTE2ODYsLTIuMzQ4NjMyIDIuOTE2ODYsLTYuNjY2NTAzIHogTSA1MTQuODk5MDQsNDggNTA2LjA2NzQ1LDM4LjMzNDQ3MyBoIC05LjM0NDc0IFYgNDggaCAtNy45NjczMyBWIDIyLjU0NDQzNSBoIDE5LjAxMzU3IHEgNi44MDU5OSwwIDEwLjUwNjA4LDEuOTY5MjM4IDMuNzAwMDgsMS45NTExNzIgMy43MDAwOCw1LjYxODY1MiAwLDIuNjczODI4IC0yLjI2ODY2LDQuNjI1IC0yLjI2ODY3LDEuOTMzMTA1IC02LjEzMDgsMi41NDczNjMgTCA1MjMuODY1NjYsNDggWiBtIC0wLjk0NTI4LC0xNy42NTA4NzggcSAwLC0zLjY2NzQ4MSAtNy4wMjIwNiwtMy42Njc0ODEgaCAtMTAuMjA4OTkgdiA3LjUxNTYyNSBoIDEwLjQyNTA2IHEgMy4zNDg5OCwwIDUuMDc3NDgsLTEuMDExNzE5IDEuNzI4NTEsLTEuMDExNzE4IDEuNzI4NTEsLTIuODM2NDI1IHoiCiAgICAgaWQ9InRleHQzIgogICAgIHN0eWxlPSJmb250LXdlaWdodDo4MDA7Zm9udC1zaXplOjM3cHg7Zm9udC1mYW1pbHk6QXJpYWwsIHNhbnMtc2VyaWY7ZmlsbDojZTZlOGVkIgogICAgIGFyaWEtbGFiZWw9IlRSQU5TQ0VQVE9SIiAvPgogIDxwYXRoCiAgICAgZD0iTSAxMTUuNTQ4ODMsNjMuNDY2Nzk3IFYgNzUgaCAtMi44ODA4NiBWIDYzLjQ2Njc5NyBoIC00LjQ0MzM2IHYgLTIuMjI2NTYzIGggMTEuNzc3MzQgdiAyLjIyNjU2MyB6IE0gMTI4LjU1NDY5LDc1IFYgNjEuMjQwMjM0IEggMTM5LjM3NSB2IDIuMjI2NTYzIGggLTcuOTM5NDUgdiAzLjQ1NzAzMSBoIDcuMzQzNzUgdiAyLjIyNjU2MyBoIC03LjM0Mzc1IHYgMy42MjMwNDYgaCA4LjMzOTg0IFYgNzUgWiBtIDI2Ljc2NTYyLC0yLjA3MDMxMyBxIDIuNjA3NDIsMCAzLjYyMzA1LC0yLjYxNzE4NyBsIDIuNTA5NzYsMC45NDcyNjYgcSAtMC44MTA1NCwxLjk5MjE4NyAtMi4zODI4MSwyLjk2ODc1IC0xLjU2MjUsMC45NjY3OTYgLTMuNzUsMC45NjY3OTYgLTMuMzIwMzEsMCAtNS4xMzY3MiwtMS44NzUgLTEuODA2NjQsLTEuODg0NzY1IC0xLjgwNjY0LC01LjI2MzY3MSAwLC0zLjM4ODY3MiAxLjc0ODA1LC01LjIwNTA3OSAxLjc0ODA1LC0xLjgxNjQwNiA1LjA2ODM2LC0xLjgxNjQwNiAyLjQyMTg3LDAgMy45NDUzMSwwLjk3NjU2MyAxLjUyMzQ0LDAuOTY2Nzk3IDIuMTM4NjcsMi44NTE1NjIgbCAtMi41MzkwNiwwLjY5MzM2IHEgLTAuMzIyMjYsLTEuMDM1MTU3IC0xLjI2OTUzLC0xLjY0MDYyNSAtMC45Mzc1LC0wLjYxNTIzNSAtMi4yMTY4LC0wLjYxNTIzNSAtMS45NTMxMiwwIC0yLjk2ODc1LDEuMjEwOTM4IC0xLjAwNTg2LDEuMjEwOTM3IC0xLjAwNTg2LDMuNTQ0OTIyIDAsMi4zNzMwNDYgMS4wMzUxNiwzLjYyMzA0NiAxLjA0NDkyLDEuMjUgMy4wMDc4MSwxLjI1IHogTSAxNzkuMjE0ODQsNzUgdiAtNS44OTg0MzggaCAtNS45OTYwOSBWIDc1IGggLTIuODgwODYgViA2MS4yNDAyMzQgaCAyLjg4MDg2IHYgNS40Nzg1MTYgaCA1Ljk5NjA5IHYgLTUuNDc4NTE2IGggMi44ODA4NiBWIDc1IFogbSAyMC45NDUzMiwwIC01Ljk5NjEsLTEwLjU5NTcwMyBxIDAuMTc1NzgsMS41NDI5NjkgMC4xNzU3OCwyLjQ4MDQ2OSBWIDc1IGggLTIuNTU4NTkgViA2MS4yNDAyMzQgaCAzLjI5MTAyIGwgNi4wODM5OCwxMC42ODM1OTQgcSAtMC4xNzU3OCwtMS40NzQ2MDkgLTAuMTc1NzgsLTIuNjg1NTQ3IHYgLTcuOTk4MDQ3IGggMi41NTg1OSBWIDc1IFogbSAyNi40NDMzNiwtNi45NDMzNTkgcSAwLDIuMTQ4NDM3IC0wLjg0OTYxLDMuNzc5Mjk2IC0wLjg0OTYxLDEuNjMwODYgLTIuNDMxNjQsMi41IC0xLjU4MjA0LDAuODU5Mzc1IC0zLjY5MTQxLDAuODU5Mzc1IC0zLjI0MjE5LDAgLTUuMDg3ODksLTEuOTA0Mjk2IC0xLjgzNTk0LC0xLjkxNDA2MyAtMS44MzU5NCwtNS4yMzQzNzUgMCwtMy4zMTA1NDcgMS44MzU5NCwtNS4xNjYwMTYgMS44MzU5NCwtMS44NTU0NjkgNS4xMDc0MiwtMS44NTU0NjkgMy4yNzE0OCwwIDUuMTA3NDIsMS44NzUgMS44NDU3MSwxLjg3NSAxLjg0NTcxLDUuMTQ2NDg1IHogbSAtMi45Mzk0NiwwIHEgMCwtMi4yMjY1NjMgLTEuMDU0NjksLTMuNDg2MzI5IC0xLjA1NDY4LC0xLjI2OTUzMSAtMi45NTg5OCwtMS4yNjk1MzEgLTEuOTMzNTksMCAtMi45ODgyOCwxLjI1OTc2NiAtMS4wNTQ2OSwxLjI1IC0xLjA1NDY5LDMuNDk2MDk0IDAsMi4yNjU2MjUgMS4wNzQyMiwzLjU3NDIxOCAxLjA4Mzk4LDEuMjk4ODI4IDIuOTQ5MjIsMS4yOTg4MjggMS45MzM1OSwwIDIuOTc4NTEsLTEuMjY5NTMxIDEuMDU0NjksLTEuMjY5NTMxIDEuMDU0NjksLTMuNjAzNTE1IHogTSAyMzUuNzgxMjUsNzUgViA2MS4yNDAyMzQgaCAyLjg4MDg2IHYgMTEuNTMzMjAzIGggNy4zODI4MSBWIDc1IFogbSAzMi41OTU3LC02Ljk0MzM1OSBxIDAsMi4xNDg0MzcgLTAuODQ5NjEsMy43NzkyOTYgLTAuODQ5NjEsMS42MzA4NiAtMi40MzE2NCwyLjUgLTEuNTgyMDMsMC44NTkzNzUgLTMuNjkxNCwwLjg1OTM3NSAtMy4yNDIxOSwwIC01LjA4Nzg5LC0xLjkwNDI5NiAtMS44MzU5NCwtMS45MTQwNjMgLTEuODM1OTQsLTUuMjM0Mzc1IDAsLTMuMzEwNTQ3IDEuODM1OTQsLTUuMTY2MDE2IDEuODM1OTMsLTEuODU1NDY5IDUuMTA3NDIsLTEuODU1NDY5IDMuMjcxNDgsMCA1LjEwNzQyLDEuODc1IDEuODQ1NywxLjg3NSAxLjg0NTcsNS4xNDY0ODUgeiBtIC0yLjkzOTQ1LDAgcSAwLC0yLjIyNjU2MyAtMS4wNTQ2OSwtMy40ODYzMjkgLTEuMDU0NjksLTEuMjY5NTMxIC0yLjk1ODk4LC0xLjI2OTUzMSAtMS45MzM2LDAgLTIuOTg4MjgsMS4yNTk3NjYgLTEuMDU0NjksMS4yNSAtMS4wNTQ2OSwzLjQ5NjA5NCAwLDIuMjY1NjI1IDEuMDc0MjIsMy41NzQyMTggMS4wODM5OCwxLjI5ODgyOCAyLjk0OTIyLDEuMjk4ODI4IDEuOTMzNTksMCAyLjk3ODUxLC0xLjI2OTUzMSAxLjA1NDY5LC0xLjI2OTUzMSAxLjA1NDY5LC0zLjYwMzUxNSB6IG0gMTguNjUwMzksNC44ODI4MTIgcSAxLjEyMzA1LDAgMi4xNzc3MywtMC4zMjIyNjYgMS4wNTQ2OSwtMC4zMzIwMzEgMS42MzA4NiwtMC44Mzk4NDMgdiAtMS45MDQyOTcgaCAtMy4zNTkzNyB2IC0yLjEyODkwNiBoIDUuOTk2MDkgdiA1LjA1ODU5MyBxIC0xLjA5Mzc1LDEuMTIzMDQ3IC0yLjg1MTU2LDEuNzU3ODEzIC0xLjc0ODA1LDAuNjM0NzY1IC0zLjY3MTg3LDAuNjM0NzY1IC0zLjM1OTM4LDAgLTUuMTY2MDIsLTEuODU1NDY4IC0xLjgwNjY0LC0xLjg2NTIzNSAtMS44MDY2NCwtNS4yODMyMDMgMCwtMy4zOTg0MzggMS44MTY0MSwtNS4yMDUwNzkgMS44MTY0LC0xLjgxNjQwNiA1LjIyNDYsLTEuODE2NDA2IDQuODQzNzUsMCA2LjE2MjExLDMuNTgzOTg1IGwgLTIuNjU2MjUsMC44MDA3ODEgcSAtMC40Mjk2OCwtMS4wNDQ5MjIgLTEuMzQ3NjUsLTEuNTgyMDMxIC0wLjkxNzk3LC0wLjUzNzExIC0yLjE1ODIxLC0wLjUzNzExIC0yLjAzMTI1LDAgLTMuMDg1OTMsMS4yMzA0NjkgLTEuMDU0NjksMS4yMzA0NjkgLTEuMDU0NjksMy41MjUzOTEgMCwyLjMzMzk4NCAxLjA4Mzk4LDMuNjEzMjgxIDEuMDkzNzUsMS4yNjk1MzEgMy4wNjY0MSwxLjI2OTUzMSB6IG0gMjIuODAwNzgsLTMuNTgzOTg0IFYgNzUgaCAtMi44NzEwOSB2IC01LjY0NDUzMSBsIC00LjkwMjM1LC04LjExNTIzNSBoIDMuMDE3NTggbCAzLjMwMDc4LDUuODIwMzEzIDMuMzM5ODUsLTUuODIwMzEzIGggMy4wMTc1OCB6IgogICAgIGlkPSJ0ZXh0NCIKICAgICBzdHlsZT0iZm9udC13ZWlnaHQ6NjAwO2ZvbnQtc2l6ZToyMHB4O2ZvbnQtZmFtaWx5OkFyaWFsLCBzYW5zLXNlcmlmO2xldHRlci1zcGFjaW5nOjc7ZmlsbDojYTJhOGI1IgogICAgIGFyaWEtbGFiZWw9IlRFQ0hOT0xPR1kiIC8+Cjwvc3ZnPgo=" alt="Transceptor Technology">
     </a>
 
     <nav>
@@ -202,28 +85,65 @@
     </select>
 </header>
 
-<main>
+<main id="main">
 
     <section class="hero">
-        <span class="tag">
-            TRANSCEPTOR TECHNOLOGY / SOFTWARE
-        </span>
+        <span class="tag">Android · v2.6</span>
+<h1>TorChat <span>Lite</span></h1>
+<p data-k="intro">Бесплатная переписка через сеть Tor. Отправляйте сообщения напрямую или через сервер.</p>
+<div class="actions"><a class="btn" href="https://github.com/Alexander-droid-999/TorChatLite-Releases/releases/download/v2.6/TorChatLite-2.6-Android.apk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg><span data-k="apk">Скачать APK</span></a>
+<a href="#download"><span data-k="platforms">Все платформы</span> ↓</a></div>
+<small>Android 8.0+ &nbsp; · &nbsp; 75.5 MB</small>
+<svg class="art" aria-hidden="true" viewBox="0 0 560 440">
+<defs>
+<linearGradient id="violet" x2=".65" y2="1"><stop stop-color="#e4c5ff"/><stop offset=".35" stop-color="#ac72ff"/><stop offset="1" stop-color="#5620cd"/></linearGradient>
+<linearGradient id="dark" x2=".9" y2="1"><stop stop-color="#9972ff"/><stop offset=".4" stop-color="#52319b"/><stop offset="1" stop-color="#1b104d"/></linearGradient>
+<path id="chat" d="M-78-85H78Q130-85 130-33V30Q130 82 78 82H-24L-81 119Q-90 123-88 111L-82 82Q-130 82-130 30V-33Q-130-85-78-85Z"/>
+</defs>
+<g fill="none" stroke="#ad8bff" opacity=".46" transform="rotate(-24 280 220)">
+<ellipse cx="280" cy="220" rx="272" ry="125"/><ellipse cx="280" cy="220" rx="250" ry="165" stroke-dasharray="3 8"/>
+<g fill="#e2ceff"><circle cx="8" cy="220" r="5"/><circle cx="530" cy="171" r="7"/><circle cx="181" cy="69" r="4"/></g></g>
+<g class="bubble"><g transform="translate(332 158) rotate(13) scale(-.86 .86)"><use href="#chat" y="13" fill="#34167c"/><use href="#chat" fill="url(#dark)" stroke="#b699ff" stroke-width="2"/><path stroke="#d2bbff" stroke-width="14" stroke-linecap="round" d="M-70-23H70M-70 10H23"/></g>
+<g transform="translate(226 248) rotate(-12)"><use href="#chat" y="15" fill="#421398" stroke="#844eff"/><use href="#chat" fill="url(#violet)" stroke="#efdaff" stroke-width="2"/>
+<g fill="white"><circle cx="-54" r="15"/><circle r="15"/><circle cx="54" r="15"/></g></g></g>
+<path fill="#dccaff" d="M119 68q2 22 20 23-18 2-20 23-2-21-20-23 18-1 20-23M453 274q2 17 16 18-14 2-16 18-2-16-16-18 14-1 16-18"/></svg>
+</section>
+<section id="download">
+        <h2 data-k="download">Скачать</h2><p><a href="https://github.com/Alexander-droid-999/TorChatLite-Releases/releases" data-k="updates">История версий</a></p>
 
-        <h1>TorChat Lite</h1>
+        <div class="grid">
 
-        <p data-k="hero">
-            Мессенджер для общения через сеть Tor.
-            Разработка Transceptor Technology.
-        </p>
+            <article class="card">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M2 17a10 10 0 0 1 20 0ZM7 8 4 3m13 5 3-5M8 13h.1m7.9 0h.1"/></svg><h3>Android</h3>
 
-        <a class="btn" href="#download" data-k="download">
-            Скачать
-        </a>
+                <p>v2.6 · APK · 75.5 MB</p>
+                <p data-k="minimumAndroid">Android 8.0 и выше (API 26)</p>
 
-        <a href="https://github.com/Alexander-droid-999/TorChatLite-Releases/releases"
-           data-k="updates">
-            История версий
-        </a>
+                <a class="btn"
+                   href="https://github.com/Alexander-droid-999/TorChatLite-Releases/releases/download/v2.6/TorChatLite-2.6-Android.apk"
+                   data-k="apk">
+                    Скачать APK
+                </a>
+
+                <p>
+                    <a href="https://github.com/Alexander-droid-999/TorChatLite-Releases/releases/tag/v2.6"
+                       data-k="release">
+                        Описание релиза
+                    </a>
+                </p>
+            </article>
+
+            <article class="card">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M2 5l20-3v20L2 19ZM11 4v16M2 12h20"/></svg><h3>Windows x64</h3>
+                <p data-k="soon">Публикация готовится.</p>
+            </article>
+
+            <article class="card">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M2 3h20v18H2ZM6 8l4 4-4 4m7 0h5"/></svg><h3>Linux</h3>
+                <p data-k="soon">Публикация готовится.</p>
+            </article>
+
+        </div>
     </section>
 
     <section id="apps">
@@ -251,44 +171,6 @@
         </div>
     </section>
 
-    <section id="download">
-        <h2 data-k="download">Скачать</h2>
-
-        <div class="grid">
-
-            <article class="card">
-                <h3>Android</h3>
-
-                <p>v2.6 · APK · 75.5 MB</p>
-                <p data-k="minimumAndroid">Android 8.0 и выше (API 26)</p>
-
-                <a class="btn"
-                   href="https://github.com/Alexander-droid-999/TorChatLite-Releases/releases/download/v2.6/TorChatLite-2.6-Android.apk"
-                   data-k="apk">
-                    Скачать APK
-                </a>
-
-                <p>
-                    <a href="https://github.com/Alexander-droid-999/TorChatLite-Releases/releases/tag/v2.6"
-                       data-k="release">
-                        Описание релиза
-                    </a>
-                </p>
-            </article>
-
-            <article class="card">
-                <h3>Windows x64</h3>
-                <p data-k="soon">Публикация готовится.</p>
-            </article>
-
-            <article class="card">
-                <h3>Linux</h3>
-                <p data-k="soon">Публикация готовится.</p>
-            </article>
-
-        </div>
-    </section>
-
     <section id="security">
         <h2 data-k="security">Безопасность</h2>
 
@@ -298,7 +180,8 @@
             SHA256SUMS.txt
         </a>
 
-        <p data-k="updateInfo">Версия 2.6 поддерживает встроенные обновления через Tor с проверкой подписи манифеста и подлинности APK.</p>
+        <div class="hash"><code id="sum">57fef2ddf2c62195661307539d88c8b77f7c48882586561aa7f3f3df8fa9e679</code><button id="copy" data-k="copy" aria-live="polite">Копировать SHA-256</button></div>
+<p data-k="updateInfo">Версия 2.6 поддерживает встроенные обновления через Tor с проверкой подписи манифеста и подлинности APK.</p>
 
         <a href="https://github.com/Alexander-droid-999/TorChatLite-Releases/releases/download/v2.6/torchat-update.txt" data-k="manifest">Манифест обновлений</a>
     </section>
@@ -422,20 +305,27 @@
         }
     };
 
-    function set(l) {
-        document.documentElement.lang = l;
 
-        document.querySelectorAll('[data-k]').forEach(e => {
-            e.textContent = d[l][e.dataset.k];
-        });
-    }
-
-    document.getElementById('lang').onchange = e => {
-        set(e.target.value);
-    };
-
-    set('ru');
-</script>
-
-</body>
-</html>
+const lang=document.getElementById('lang'),copy=document.getElementById('copy');
+const extra={
+skip:['К содержанию','До вмісту','Skip to content'],
+intro:['Бесплатная переписка через сеть Tor. Отправляйте сообщения напрямую или через сервер.','Безкоштовне листування через мережу Tor. Надсилайте повідомлення напряму або через сервер.','Free messaging over Tor. Send messages directly or through a server.'],
+platforms:['Все платформы','Усі платформи','All platforms'],
+copy:['Копировать SHA-256','Копіювати SHA-256','Copy SHA-256'],
+done:['Скопировано','Скопійовано','Copied'],
+manual:['Скопируйте выделенный текст','Скопіюйте виділений текст','Copy the selected text']};
+for(const [key,values] of Object.entries(extra)) ['ru','uk','en'].forEach((l,i)=>d[l][key]=values[i]);
+function set(l){
+ if(!['ru','uk','en'].includes(l))l='ru';
+ lang.value=document.documentElement.lang=l;
+ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=d[l][e.dataset.k]);
+}
+lang.onchange=()=>{set(lang.value);try{localStorage.setItem('language',lang.value)}catch{}};
+try{set(localStorage.getItem('language'))}catch{set('ru')}
+copy.onclick=async()=>{
+ const sum=document.getElementById('sum');
+ try{await navigator.clipboard.writeText(sum.textContent);copy.textContent=d[lang.value].done}
+ catch{window.getSelection().selectAllChildren(sum);copy.textContent=d[lang.value].manual}
+ setTimeout(()=>copy.textContent=d[lang.value].copy,3000);
+};
+</script></body></html>
