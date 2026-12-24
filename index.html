@@ -195,7 +195,7 @@ code{overflow-wrap:anywhere;user-select:all;color:#ddd3ff}
 
 <footer>
     © 2026 Transceptor Technology
- <p><a class="policy-link" href="support-policy.html" data-k="supportPolicy">Условия добровольной поддержки проекта</a></p> <p><a class="privacy-link" href="privacy.html" data-k="privacyPolicy">Политика конфиденциальности TorChat Lite</a></p> <p><a class="terms-link" href="terms.html" data-k="termsPolicy">Условия использования TorChat Lite</a></p> <p><a class="refund-link" href="refund.html" data-k="refundPolicy">Условия возврата средств</a></p></footer>
+ <p><a class="policy-link" href="support-policy.html" data-k="supportPolicy">Условия добровольной поддержки проекта</a></p> <p><a class="privacy-link" href="privacy.html" data-k="privacyPolicy">Политика конфиденциальности TorChat Lite</a></p> <p><a class="terms-link" href="terms.html" data-k="termsPolicy">Условия использования TorChat Lite</a></p> <p><a class="refund-link" href="refund.html" data-k="refundPolicy">Условия возврата средств</a></p> <p><a class="developer-link" href="developer.html" data-k="developerPolicy">Информация о разработчике</a></p></footer>
 
 <script>
     const d = {
@@ -299,6 +299,7 @@ code{overflow-wrap:anywhere;user-select:all;color:#ddd3ff}
 
 const lang=document.getElementById('lang'),copy=document.getElementById('copy');
 const extra={
+developerPolicy:["Информация о разработчике","Інформація про розробника","Developer Information"],
 refundPolicy:["Условия возврата средств","Умови повернення коштів","Refund Policy"],
 termsPolicy:["Условия использования TorChat Lite","Умови використання TorChat Lite","TorChat Lite Terms of Use"],
 privacyPolicy:["Политика конфиденциальности TorChat Lite","Політика конфіденційності TorChat Lite","TorChat Lite Privacy Policy"],
@@ -320,7 +321,7 @@ manual:['Скопируйте выделенный текст','Скопіюйт
 for(const [key,values] of Object.entries(extra)) ['ru','uk','en'].forEach((l,i)=>d[l][key]=values[i]);
 function set(l){
  if(!['ru','uk','en'].includes(l))l='ru';
- lang.value=document.documentElement.lang=l; document.querySelectorAll('.policy-link').forEach(a=>a.href='support-policy.html?lang='+l); document.querySelectorAll('.privacy-link').forEach(a=>a.href='privacy.html?lang='+l); document.querySelectorAll('.terms-link').forEach(a=>a.href='terms.html?lang='+l); document.querySelectorAll('.refund-link').forEach(a=>a.href='refund.html?lang='+l);
+ lang.value=document.documentElement.lang=l; document.querySelectorAll('.policy-link').forEach(a=>a.href='support-policy.html?lang='+l); document.querySelectorAll('.privacy-link').forEach(a=>a.href='privacy.html?lang='+l); document.querySelectorAll('.terms-link').forEach(a=>a.href='terms.html?lang='+l); document.querySelectorAll('.refund-link').forEach(a=>a.href='refund.html?lang='+l); document.querySelectorAll('.developer-link').forEach(a=>a.href='developer.html?lang='+l);
  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=d[l][e.dataset.k]);
 }
 lang.onchange=()=>{set(lang.value);try{localStorage.setItem('language',lang.value)}catch{}};
