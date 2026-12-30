@@ -68,6 +68,11 @@ code{overflow-wrap:anywhere;user-select:all;color:#ddd3ff}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn,.card{transition:.22s}.card:hover{transform:translateY(-3px)}.bubble{animation:float 6s ease-in-out infinite alternate;animation-iteration-count:1}@keyframes float{from{transform:translateY(10px)}}}
 
 #support .support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coin-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.coin{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;color:white;flex:none}.btc{background:#f7931a}.usdt{background:#168568}.wallet-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:128px;background:#23202e;border-radius:12px;color:#c3b9d3}.wallet-placeholder svg{margin:0;color:#ad92dc}.launch-status{margin-top:14px;padding:12px;text-align:center;background:#35264e;border-radius:10px;color:#d0bde9}.support-notice{color:#f2ca78}.support-contact{border-top:1px solid #393440;margin-top:28px;padding-top:28px}.support-email{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}.support-email svg{flex:none}footer p{margin:0 0 14px}@media(max-width:760px){#support .support-grid{grid-template-columns:1fr}}
+
+.hero{width:100%;min-height:clamp(420px,34vw,620px);padding:72px max(5%,calc((100% - 1120px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#101019;background-image:linear-gradient(90deg,rgba(9,9,18,.96),rgba(9,9,18,.82) 28%,rgba(9,9,18,.24) 56%,transparent 80%),url('./hero-banner.webp');background-size:cover;background-position:center}
+.hero h1{font-size:clamp(44px,5vw,72px);color:white}.hero h1 span{color:white}.hero p{width:min(410px,42vw);color:#f1edf8}.hero .tag,.hero small{color:#eee5ff}.hero .actions>a:not(.btn){color:white;border:1px solid #ddd3ff;border-radius:12px;padding:13px 18px;font-weight:600}
+@media(max-width:760px){.hero{min-height:0;padding:32px 5% 0;background:#101019}.hero p{width:100%}.hero::after{content:"";display:block;width:calc(100% + 10vw);margin:24px -5vw 0;aspect-ratio:16/9;background:linear-gradient(180deg,#101019,transparent 25%),url('./hero-banner.webp') 78% center/cover no-repeat}.hero h1{font-size:clamp(40px,9vw,60px)}}
+
 </style></head><body><a class="skip" href="#main" data-k="skip">К содержанию</a>
 <header>
     <a class="brand" href="#main">
@@ -96,19 +101,7 @@ code{overflow-wrap:anywhere;user-select:all;color:#ddd3ff}
 <div class="actions"><a class="btn" href="https://github.com/Alexander-droid-999/TorChatLite-Releases/releases/download/v2.6/TorChatLite-2.6-Android.apk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg><span data-k="apk">Скачать APK</span></a>
 <a href="#download"><span data-k="platforms">Все платформы</span> ↓</a></div>
 <small>Android 8.0+ &nbsp; · &nbsp; 75.5 MB</small>
-<svg class="art" aria-hidden="true" viewBox="0 0 560 440">
-<defs>
-<linearGradient id="violet" x2=".65" y2="1"><stop stop-color="#e4c5ff"/><stop offset=".35" stop-color="#ac72ff"/><stop offset="1" stop-color="#5620cd"/></linearGradient>
-<linearGradient id="dark" x2=".9" y2="1"><stop stop-color="#9972ff"/><stop offset=".4" stop-color="#52319b"/><stop offset="1" stop-color="#1b104d"/></linearGradient>
-<path id="chat" d="M-78-85H78Q130-85 130-33V30Q130 82 78 82H-24L-81 119Q-90 123-88 111L-82 82Q-130 82-130 30V-33Q-130-85-78-85Z"/>
-</defs>
-<g fill="none" stroke="#ad8bff" opacity=".46" transform="rotate(-24 280 220)">
-<ellipse cx="280" cy="220" rx="272" ry="125"/><ellipse cx="280" cy="220" rx="250" ry="165" stroke-dasharray="3 8"/>
-<g fill="#e2ceff"><circle cx="8" cy="220" r="5"/><circle cx="530" cy="171" r="7"/><circle cx="181" cy="69" r="4"/></g></g>
-<g class="bubble"><g transform="translate(332 158) rotate(13) scale(-.86 .86)"><use href="#chat" y="13" fill="#34167c"/><use href="#chat" fill="url(#dark)" stroke="#b699ff" stroke-width="2"/><path stroke="#d2bbff" stroke-width="14" stroke-linecap="round" d="M-70-23H70M-70 10H23"/></g>
-<g transform="translate(226 248) rotate(-12)"><use href="#chat" y="15" fill="#421398" stroke="#844eff"/><use href="#chat" fill="url(#violet)" stroke="#efdaff" stroke-width="2"/>
-<g fill="white"><circle cx="-54" r="15"/><circle r="15"/><circle cx="54" r="15"/></g></g></g>
-<path fill="#dccaff" d="M119 68q2 22 20 23-18 2-20 23-2-21-20-23 18-1 20-23M453 274q2 17 16 18-14 2-16 18-2-16-16-18 14-1 16-18"/></svg>
+
 </section>
 <section id="download">
         <h2 data-k="download">Скачать</h2><p><a href="https://github.com/Alexander-droid-999/TorChatLite-Releases/releases" data-k="updates">История версий</a></p>
