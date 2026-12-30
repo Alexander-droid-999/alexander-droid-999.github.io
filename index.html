@@ -17,9 +17,9 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Transceptor Technology">
 
-    <link rel="icon" href="/transceptor-brand/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="48x48" href="/transceptor-brand/favicon-48x48.png">
-    <link rel="apple-touch-icon" href="/transceptor-brand/apple-touch-icon.png">
+    <link rel="icon" href="./transceptor-brand/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="./transceptor-brand/favicon-48x48.png">
+    <link rel="apple-touch-icon" href="./transceptor-brand/apple-touch-icon.png">
     <meta property="og:image" content="https://transceptortech.com/transceptor-brand/og-image.png">
     <meta property="og:image:alt" content="Transceptor Technology">
     <meta name="twitter:card" content="summary_large_image">
@@ -194,7 +194,7 @@ code{overflow-wrap:anywhere;user-select:all;color:#ddd3ff}
 </main>
 
 <footer>
-<p><a href="#apps" data-k="aboutProject">О проекте</a></p>
+<p><a id="aboutLink" href="about.html" data-k="aboutProject">О проекте</a></p>
     © 2026 Transceptor Technology
 </footer>
 
@@ -317,10 +317,12 @@ for(const [key,values] of Object.entries(extra)) ['ru','uk','en'].forEach((l,i)=
 function set(l){
  if(!['ru','uk','en'].includes(l))l='ru';
  lang.value=document.documentElement.lang=l;
+ document.getElementById("aboutLink").href="about.html?lang="+l;
  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=d[l][e.dataset.k]);
 }
 lang.onchange=()=>{set(lang.value);try{localStorage.setItem('language',lang.value)}catch{}};
-try{set(localStorage.getItem('language'))}catch{set('ru')}
+const requestedLang=new URLSearchParams(location.search).get('lang');
+try{set(requestedLang||localStorage.getItem('language'))}catch{set(requestedLang||'ru')}
 copy.onclick=async()=>{
  const sum=document.getElementById('sum');
  try{await navigator.clipboard.writeText(sum.textContent);copy.textContent=d[lang.value].done}
